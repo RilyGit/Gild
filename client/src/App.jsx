@@ -236,7 +236,7 @@ const ButtonCompleted = async () => {
         <div key={item._id} className="TransactionItem">
           <span>{item.category}: </span>
           <span>+{item.sum} грн</span>
-        <button onClick={() => DeleteButtonCategory(item._id)}> Удалить </button>
+        <button onClick={() => DeleteButtonCategory(item._id)}> Видалити </button>
         </div>
       ))}
   </div>
@@ -248,7 +248,7 @@ const ButtonCompleted = async () => {
         <div key={item._id} className="TransactionItem">
         <span>{item.category}: </span>
         <span>-{item.sum} грн</span>
-        <button onClick={() => DeleteButtonCategory(item._id)}> Удалить </button>
+        <button onClick={() => DeleteButtonCategory(item._id)}> Видалити </button>
         </div>
       ))}
   </div>
