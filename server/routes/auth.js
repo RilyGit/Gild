@@ -32,11 +32,11 @@ router.post('/login', async (req, res) => {
         const { Email, Password } = req.body;
         const user = await dbOperations.findUserByEmail(Email);
         if (!user) {
-            return res.status(404).json({ message: "Користувача не знайдено!" });
+            return res.status(401).json({ message: "Невірний email або пароль!" });
         }
         const isPasswordValid = await bcrypt.compare(Password, user.password);
         if (!isPasswordValid) {
-            return res.status(400).json({ message: "Невірний пароль!" });
+            return res.status(401).json({ message: "Невірний email або пароль!" });
         }
         const token = jwt.sign(
             { userId: user._id }, 
